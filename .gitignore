@@ -1,0 +1,28 @@
+# Binaries and build outputs
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Coverage and profiling
+*.out
+coverage.out
+
+# Dependency/vendor cache
+vendor/
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Environment files
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
