@@ -1,8 +1,17 @@
 package storage
 
-import "github.com/NIRASHA3/students-api/internal/types"
+import (
+	"errors"
+
+	"github.com/NIRASHA3/students-api/internal/types"
+)
+
+var ErrStudentNotFound = errors.New("student not found")
 
 type Storage interface {
 	CreateStudent(name string, email string, age int) (int64, error)
 	GetStudentById(id int64) (types.Student, error)
+	GetStudentList() ([]types.Student, error)
+	UpdateStudent(id int64, name string, email string, age int) (types.Student, error)
+	DeleteStudent(id int64) error
 }
