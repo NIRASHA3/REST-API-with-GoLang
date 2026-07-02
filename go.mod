@@ -1,4 +1,4 @@
-module github.cm/NIRASHA3/students-api
+module github.com/NIRASHA3/students-api
 
 go 1.26.4
 
