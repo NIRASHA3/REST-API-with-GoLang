@@ -12,15 +12,22 @@ import (
 
 	"github.com/NIRASHA3/students-api/internal/config"
 	"github.com/NIRASHA3/students-api/internal/http/handlers/student"
+	"github.com/NIRASHA3/students-api/internal/storage/sqlite"
 )
 
 func main() {
 	//load config
 	cfg := config.MustLoad()
 	//database setup
+	storage, err := sqlite.New(cfg)
+	if err != nil {
+		log.Fatal("Failed to setup database", err)
+	}
+	slog.Info("Database setup completed", slog.String("storage_path", cfg.StoragePath), slog.String("db_driver", "sqlite3"), slog.String("env", cfg.Env))
+
 	// setup router
 	router := http.NewServeMux()
-	router.HandleFunc("POST /api/students", student.New())
+	router.HandleFunc("POST /api/students", student.New(storage))
 
 	// start server
 	server := http.Server{
